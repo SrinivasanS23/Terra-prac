@@ -44,6 +44,11 @@ pipeline {
                 '''
             }
         }
+        stage ('apply'){
+            steps{
+                sh 'terraform apply -auto-approve'
+            }
+        }
         stage ('when full'){
             when{expression{
                     params.raghu == 'full'

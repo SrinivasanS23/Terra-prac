@@ -34,15 +34,15 @@ pipeline {
                 echo 'target is $(params.srini),level is $(params.raghu)'
             }
         }
-         stage ('plan'){
+        stage ('plan'){
             steps{
                 sh '''
                 
                 terraform init
                 terraform plan
                 '''
-                }
             }
+        }
         stage ('when full'){
             when{expression{
                     params.raghu == 'full'

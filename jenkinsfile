@@ -12,7 +12,7 @@ pipeline {
         APP_NAME = 'sre-lab'
         greetings = "building${env.JOB_NAME}"
         AWS_DEFAULT_REGION= 'eu-north-1'
-        AWS_ACESSKEY_ID = credentials('user24-acesskey')
+        AWS_ACESSKEY_ID = credentials('user24-secretkey')
         AWS_SECRET_ACESSKEY_ID = credentials('user24-secretacesskey')
     }
  

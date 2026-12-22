@@ -11,6 +11,9 @@ pipeline {
     environment {
         APP_NAME = 'sre-lab'
         greetings = "building${env.JOB_NAME}"
+        AWS_DEFAULT_REGION= 'eu-north-1'
+        AWS_ACESSKEY_ID = credentials('user24-acesskey')
+        AWS_SECRET_ACESSKEY_ID = credentials('user24-secretacesskey')
     }
  
     stages {
@@ -37,8 +40,7 @@ pipeline {
         stage ('plan'){
             steps{
                 sh '''
-                ls -l
-                pwd
+                aws sts get-caller-identity
                 terraform init
                 terraform plan -var-file="terraform.tfvars" -input=false -out=tfplan
                 '''

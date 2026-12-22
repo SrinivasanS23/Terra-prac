@@ -2,56 +2,56 @@ pipeline {
     agent{
         label 'agent-shared-1'
     }
-    tools { jdk 'jdk27' }
-    parameters{
-        string (name:'TARGET',defaultValue:'dev',description:'Environment Value')
-        choice (name:'LEVEL',choices : ['quick','full',],description : 'How much to run')
-        booleanParam (name : 'Fail_on_purpose',defaultValue:false,description:'Fail the  build')
-    }
-    environment {
-        APP_NAME = 'sre-lab'
-        greetings = "building${env.JOB_NAME}"
-    }
+    // tools { jdk 'jdk27' }
+    // parameters{
+    //     string (name:'TARGET',defaultValue:'dev',description:'Environment Value')
+    //     choice (name:'LEVEL',choices : ['quick','full',],description : 'How much to run')
+    //     booleanParam (name : 'Fail_on_purpose',defaultValue:false,description:'Fail the  build')
+    // }
+    // environment {
+    //     APP_NAME = 'sre-lab'
+    //     greetings = "building${env.JOB_NAME}"
+    // }
  
     stages {
-        stage('info'){
-            steps{
-                echo "${greetings}, build number ${env.BUILD_NUMBER}"
-            }
-        }
-        stage('hello'){
-            steps{
-                sh '''
-                git --version
-                java --version
-                python3 --version
-                terraform --version
-                '''
-            }
-        }
-        stage('always run'){
-            steps{
-                echo 'target is $(params.srini),level is $(params.raghu)'
-            }
-        }
+        // stage('info'){
+        //     steps{
+        //         echo "${greetings}, build number ${env.BUILD_NUMBER}"
+        //     }
+        // }
+        // stage('hello'){
+        //     steps{
+        //         sh '''
+        //         git --version
+        //         java --version
+        //         python3 --version
+        //         terraform --version
+        //         '''
+        //     }
+        // }
+        // stage('always run'){
+        //     steps{
+        //         echo 'target is $(params.srini),level is $(params.raghu)'
+        //     }
+        // }
          stage ('plan'){
             steps{
                 sh '''
-                cd Terra-prac
+            
                 terraform init
                 terraform plan
                 '''
                 }
             }
-        stage ('when full'){
-            when{expression{
-                    params.raghu == 'full'
-                }
+        // stage ('when full'){
+        //     when{expression{
+        //             params.raghu == 'full'
+        //         }
                 
-                }
-                steps{
-                    echo 'running full set'
-                }
-            }
+        //         }
+        //         steps{
+        //             echo 'running full set'
+        //         }
+        //     }
         }
     }

@@ -2,7 +2,7 @@ pipeline {
     agent{
         label 'agent-shared-1'
     }
-    tools { jdk 'jdk27' }
+    tools { jdk 'jdk-27' }
     parameters{
         string (name:'TARGET',defaultValue:'dev',description:'Environment Value')
         choice (name:'LEVEL',choices : ['quick','full',],description : 'How much to run')

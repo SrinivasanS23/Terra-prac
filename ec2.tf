@@ -28,7 +28,5 @@ resource "aws_instance" "srini_instance" {
     Name = var.instance_name
   }
 
-  depends_on = [
-    aws_iam_role_policy_attachment.ssm_policy
-  ]
+
 }

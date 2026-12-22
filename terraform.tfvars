@@ -1,0 +1,6 @@
+region = "eu-north-1"
+content = "Devops class"
+instance_type ="t3.small"
+ami_id="ami-0fba6b44f934d71fe"
+key_name = "srini-win"
+instance_name = "Srini-win-ser"

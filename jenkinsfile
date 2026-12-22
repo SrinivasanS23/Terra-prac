@@ -37,6 +37,8 @@ pipeline {
         stage ('plan'){
             steps{
                 sh '''
+                ls -l
+                pwd
                 terraform init
                 terraform plan -var-file="terraform.tfvars" -input=false -out=tfplan
                 '''
